@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funnel de Sanación - Gerad Sánchez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .progress-bar { transition: width 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="bg-white shadow-xl rounded-2xl w-full max-w-2xl p-6 md:p-10">
+    <h1 class="text-3xl md:text-4xl font-bold text-center mb-6 text-gray-800">Funnel de Sanación</h1>
+    
+    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-8">
+        <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full progress-bar" style="width: 0%;"></div>
+    </div>
+
+    <!-- Nodo 0 - Recopilación de Datos -->
+    <div id="node-0" class="node-step">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">¡Un gusto tenerte aquí!</h2>
+        <p class="text-gray-600 mb-6">Para empezar, por favor, llena los siguientes datos de contacto. Esto nos permitirá tener un canal de comunicación directo para el seguimiento de tu caso.</p>
+        <div class="space-y-4">
+            <div>
+                <label for="name" class="block text-gray-700 font-medium mb-1">Nombre</label>
+                <input type="text" id="name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Tu nombre completo">
+            </div>
+            <div>
+                <label for="whatsapp" class="block text-gray-700 font-medium mb-1">Número de WhatsApp</label>
+                <input type="tel" id="whatsapp" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ej: +57 320 1234567">
+            </div>
+            <div>
+                <label for="facebook" class="block text-gray-700 font-medium mb-1">Perfil de Facebook</label>
+                <input type="text" id="facebook" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enlace o nombre de usuario">
+            </div>
+            <div>
+                <label for="instagram" class="block text-gray-700 font-medium mb-1">Perfil de Instagram</label>
+                <input type="text" id="instagram" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enlace o nombre de usuario">
+            </div>
+            <div>
+                <label for="telegram" class="block text-gray-700 font-medium mb-1">Usuario de Telegram</label>
+                <input type="text" id="telegram" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ej: @tunombredeusuario">
+            </div>
+            <div>
+                <label for="country" class="block text-gray-700 font-medium mb-1">País de residencia</label>
+                <input type="text" id="country" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="País">
+            </div>
+            <button onclick="nextStep('node-1')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Siguiente</button>
+        </div>
+    </div>
+
+    <!-- Nodo 1 -->
+    <div id="node-1" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">Bienvenido a este espacio de consultoría.</h2>
+        <p class="text-gray-600 mb-6">Siento mucho que estés pasando por esto. Tu frustración es totalmente válida. He visto innumerables casos donde, por buscar soluciones gratuitas, la gente termina perdiendo su cuenta para siempre. Mi objetivo no es ser un "hacker" sino un *Consultor de Ciberseguridad*, un aliado que te guía a través de este problema de manera segura. Para que pueda darte una solución, necesito entender el origen del problema.</p>
+        <p class="text-gray-600 font-medium mb-4">Por favor, elige la opción que mejor describa tu situación:</p>
+        <div class="space-y-4">
+            <button onclick="nextStep('node-2', 'Mi cuenta de Facebook está bloqueada.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Mi cuenta de Facebook está bloqueada.</button>
+            <button onclick="nextStep('node-2', 'Mi cuenta de Instagram está restringida.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Mi cuenta de Instagram está restringida.</button>
+            <button onclick="nextStep('node-2', 'Mi cuenta de WhatsApp Business fue inhabilitada.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Mi cuenta de WhatsApp Business fue inhabilitada.</button>
+            <button onclick="nextStep('node-2', 'Otro (por favor, escribe cuál es tu caso).')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Otro (por favor, escribe cuál es tu caso).</button>
+        </div>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Nodo 2 -->
+    <div id="node-2" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">El Diagnóstico y la Desilusión</h2>
+        <p class="text-gray-600 mb-6">*Entiendo.* La mayoría de las veces, la raíz del problema no está en un fallo de Meta, sino en un *error de comunicación o de comprensión* de sus normas. El sistema de Meta es como una inteligencia muy sensible: *si no comprendes lo que hace o por qué lo hace, cualquier acción puede ser malinterpretada*. Mi trabajo es traducirte esa inteligencia para que comprendas dónde está el error y podamos subsanarlo. Esto es lo que significa "sanar el problema".</p>
+        <p class="text-gray-600 font-medium mb-4">Para que me ayudes a sanar tu problema, por favor, dime, ¿qué tipo de cuenta es?</p>
+        <div class="space-y-4">
+            <button onclick="nextStep('node-3', 'Cuenta Personal')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Cuenta Personal</button>
+            <button onclick="nextStep('node-3', 'Cuenta de Creador de Contenido')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Cuenta de Creador de Contenido</button>
+            <button onclick="nextStep('node-3', 'Cuenta de Negocio')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Cuenta de Negocio</button>
+        </div>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Nodo 3 -->
+    <div id="node-3" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">La Autoridad y la Provisión de la Solución</h2>
+        <p class="text-gray-600 mb-6">La verdad es que *no hay un solo profesional en el mundo que tenga el poder de devolverte la cuenta por fuera de Meta.* La única autoridad la tiene la plataforma, no nosotros. Mi trabajo es ser el profesional que tiene el *canal de comunicación correcto* para iniciar el proceso de restitución. Lo que pagas es mi conocimiento y el acceso a ese proceso, no una magia que no existe.</p>
+        
+        <div class="bg-blue-50 p-6 rounded-lg mb-6 border border-blue-200">
+            <h3 class="text-lg font-semibold text-blue-800 mb-2">Anexo de Garantía y Aclaración Didáctica</h3>
+            <p class="text-sm text-blue-700 mb-2">Para que tengas la seguridad total de que estás tomando la decisión correcta, quiero que entiendas por qué esto es así. No se trata de "promesas" sino de *"realidades".*</p>
+            <ul class="text-sm text-blue-700 space-y-2 list-disc list-inside">
+                <li>¿Cómo tu problema tiene una solución?** Tu problema tiene una solución porque está dentro del ecosistema de Meta. La plataforma, al ser un ente independiente, tiene protocolos para todos los casos. *La solución existe; el problema es que tú no tienes el canal para llegar a ella.*</li>
+                <li>¿En qué otro caso se aplica esa misma solución?** La solución que te ofrezco no es única para un error específico. Es el *proceso de comunicación profesional* con Meta. Se aplica a cualquier caso: desde cuentas bloqueadas por derechos de autor hasta perfiles que no pueden publicar anuncios. La herramienta es la misma: *el canal correcto.*</li>
+                <li>¿Por qué esa solución es la que corresponde a tu caso específico?** Porque tú ya has agotado las opciones. Has buscado en foros, has intentado por tu cuenta y has caído en manos de otros que no han podido ayudarte. La única vía que te queda es la de un profesional verificado. *Es la única forma de que no sigas complicando tu problema.*</li>
+            </ul>
+        </div>
+        
+        <p class="text-gray-600 font-medium mb-4">Ahora que entiendes la raíz del problema y cómo mi servicio te entrega el canal de comunicación correcto, ¿cuál de las siguientes opciones te parece más segura?</p>
+        <div class="space-y-4">
+            <button onclick="nextStep('node-4', 'Intentarlo por mi cuenta (ya sé que es un camino largo y sin garantías).')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Intentarlo por mi cuenta (ya sé que es un camino largo y sin garantías).</button>
+            <button onclick="nextStep('node-4', 'Buscar a otro profesional (me arriesgo a que la historia se repita).')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Buscar a otro profesional (me arriesgo a que la historia se repita).</button>
+            <button onclick="nextStep('node-4', 'Trabajar contigo (tengo la garantía de un profesional verificado y un proceso transparente).')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Trabajar contigo (tengo la garantía de un profesional verificado y un proceso transparente).</button>
+        </div>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Nodo 4 -->
+    <div id="node-4" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">El Aterrizaje en el Valor</h2>
+        <p class="text-gray-600 font-medium mb-4">Para darte la solución que necesitas, necesito entender el nivel de complejidad del caso. Por favor, selecciona la opción que más se acerca a la solución que necesitas:</p>
+        <div class="space-y-4">
+            <button onclick="nextStep('node-5', 'Una solución rápida para un caso simple.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Una solución rápida para un caso simple.</button>
+            <button onclick="nextStep('node-5', 'Una solución completa para un caso moderado.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Una solución completa para un caso moderado.</button>
+            <button onclick="nextStep('node-5', 'Una solución prioritaria para un caso complejo.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Una solución prioritaria para un caso complejo.</button>
+        </div>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Nodo 5 -->
+    <div id="node-5" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">La Negociación y la Elección</h2>
+        <p class="text-gray-600 mb-6">*Basado en la opción que elegiste, tu caso tiene un costo de [X].* Este valor cubre los tres activos principales de la resolución: mi *carga laboral, el **tiempo de garantía* y la *prioridad* de tu caso. Como un excelente prospecto que eres, quiero ofrecerte algo más:</p>
+        <p class="text-gray-600 font-medium mb-4">¿Quieres sanar tu dolor de manera más asequible, cediendo uno de los 3 activos principales?</p>
+        <div class="space-y-4">
+            <button onclick="nextStep('node-6-si', 'Sí, quiero aplicar la contra-oferta del 20%.')" class="w-full bg-green-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-green-600 transition">Sí, quiero aplicar la contra-oferta del 20%.</button>
+            <button onclick="nextStep('node-6-no', 'No, quiero el canon completo con todos los beneficios.')" class="w-full bg-red-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-red-600 transition">No, quiero el canon completo con todos los beneficios.</button>
+        </div>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Nodo 6 - Si -->
+    <div id="node-6-si" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">Oportunidad de Delegar (Con descuento)</h2>
+        <p class="text-gray-600 mb-6">¡Perfecto! Ahora tienes el control total. Para aplicar la contra-oferta, te daré un descuento del 20%, pero debes asumir la *carga laboral del proceso. Esto significa que la solución está en tus manos y en mi cerebro. Yo te daré los mensajes, textos y documentos exactos para que inicies los trámites, y te guiaré paso a paso. **Tú serás la persona que hace las conexiones, pero yo te daré la hoja de ruta para conseguir una resolución efectiva.*</p>
+        <p class="text-gray-600 font-medium mb-4">¿Estás de acuerdo en que trabajemos juntos en esto?</p>
+        <div class="space-y-4">
+            <button onclick="nextStep('node-7', 'Acepto trabajar juntos.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Sí, estoy de acuerdo.</button>
+        </div>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Nodo 6 - No -->
+    <div id="node-6-no" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">Oportunidad de Delegar (Sin descuento)</h2>
+        <p class="text-gray-600 mb-6">¡Excelente decisión! Has elegido delegar completamente el problema. Esto significa que yo asumiré toda la *carga laboral, la **gestión del tiempo* y la *prioridad* de tu caso. El precio completo garantiza que tú no tendrás que preocuparte por nada. *Yo haré todas las conexiones y trámites por ti*, y solo te notificaré cuando el caso esté resuelto.</p>
+        <p class="text-gray-600 font-medium mb-4">¿Qué te parece si continuamos con la activación de tu caso para iniciar la solución?</p>
+        <div class="space-y-4">
+            <button onclick="nextStep('node-7', 'Continuar con el proceso completo.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Continuar con el proceso.</button>
+        </div>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Nodo 7 -->
+    <div id="node-7" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">El Compromiso de la Solución</h2>
+        <p class="text-gray-600 mb-6">Magnífico. Hemos llegado a un acuerdo claro, ético y transparente. Ahora solo falta un paso para iniciar la solución.</p>
+        <p class="text-gray-600 font-medium mb-4">Por favor, elige cómo te gustaría que procedamos con la activación de tu caso:</p>
+        <div class="space-y-4">
+            <button onclick="nextStep('node-8', 'Continuemos en este chat para los siguientes pasos.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Continuemos en este chat para los siguientes pasos.</button>
+            <button onclick="nextStep('node-8', 'Prefiero continuar el proceso por WhatsApp.')" class="w-full bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-600 transition">Prefiero continuar el proceso por WhatsApp.</button>
+        </div>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Nodo 8 -->
+    <div id="node-8" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">El Cierre y la Hoja de Ruta</h2>
+        <p class="text-gray-600 mb-6">Con la información que me proporcionaste, ya tenemos el camino claro. Para darte la solución que necesitas, por favor, procede con el pago y te guiaré en los siguientes pasos.</p>
+        <div class="bg-gray-100 p-6 rounded-lg mb-6 border border-gray-300">
+            <h3 class="text-lg font-semibold text-gray-700 mb-2">He aquí la "factura" profesional:</h3>
+            <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                <li>Verifica mis redes sociales.</li>
+                <li>Consulta mis estudios.</li>
+                <li>Audita mi trabajo diariamente.</li>
+            </ul>
+        </div>
+        <p class="text-gray-600 font-bold text-center">¡Estoy aquí para ayudarte, no para aprovecharme de tu dolor!</p>
+        <button onclick="goBack()" class="mt-6 w-full bg-gray-300 text-gray-800 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-gray-400 transition">Atrás</button>
+    </div>
+
+    <!-- Resumen -->
+    <div id="summary" class="node-step hidden">
+        <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">¡Listo!</h2>
+        <p class="text-gray-600 mb-6">Gracias por tu colaboración. Este resumen nos permite entender mejor los detalles de tu caso, y está listo para que lo uses en nuestro siguiente paso de comunicación:</p>
+        <div id="summary-content" class="bg-gray-100 p-6 rounded-lg border border-gray-300 text-gray-700 mb-6"></div>
+        
+        <button onclick="generateProfessionalSummary()" class="w-full bg-purple-500 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-purple-600 transition mb-6">✨ Generar Resumen Profesional ✨</button>
+
+        <div id="ai-summary-output" class="hidden mt-6 p-6 bg-purple-50 border border-purple-200 rounded-lg">
+            <h3 class="text-lg font-semibold text-purple-800 mb-2">Resumen Generado por IA</h3>
+            <div id="ai-summary-text" class="text-purple-700"></div>
+        </div>
+
+        <h3 class="text-xl md:text-2xl font-semibold text-gray-700 mb-4">Siguientes pasos: ¡Conectemos!</h3>
+        <p class="text-gray-600 mb-4">
+            Te invito a *seguir mis cuentas* para que estemos conectados y al tanto de las novedades. Además, por favor, toma una *captura de pantalla* de este resumen y envíamela por *WhatsApp* o *Telegram* para que podamos iniciar el proceso.
+        </p>
+        <ul class="space-y-2 text-gray-700">
+            <li><span class="font-bold">WhatsApp:</span> <a href="https://wa.me/message/VLCXMJYZAEMKK1" target="_blank" class="text-blue-600 hover:underline">+57 318 626 5569</a></li>
+            <li><span class="font-bold">Telegram:</span> <a href="http://t.me/GeradSanchez" target="_blank" class="text-blue-600 hover:underline">@GeradSanchez</a></li>
+            <li><span class="font-bold">Instagram:</span> <a href="https://www.instagram.com/sanchezgerad?igsh=MThjNGFkOG1sZGt3Yw==" target="_blank" class="text-blue-600 hover:underline">Gerad Sánchez ✅</a></li>
+            <li><span class="font-bold">Facebook:</span> <a href="https://www.facebook.com/share/16vBF8ooNS/" target="_blank" class="text-blue-600 hover:underline">Gerad Sánchez ✅</a></li>
+            <li><span class="font-bold">Ubicación del negocio:</span> <a href="https://maps.app.goo.gl/PXYoGYrUm15CwFRH7" target="_blank" class="text-blue-600 hover:underline">Ver en Google Maps</a></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const formSteps = [
+        'node-0', 'node-1', 'node-2', 'node-3', 'node-4', 'node-5', 'node-6-si', 'node-6-no', 'node-7', 'node-8', 'summary'
+    ];
+    const path = ['node-0'];
+    const userResponses = {};
+
+    function updateProgress() {
+        const progress = (path.length / formSteps.length) * 100;
+        document.getElementById('progress-bar').style.width = ${progress}%;
+    }
+
+    function showStep(stepId) {
+        document.querySelectorAll('.node-step').forEach(step => step.classList.add('hidden'));
+        document.getElementById(stepId).classList.remove('hidden');
+    }
+
+    function nextStep(nextStepId, response) {
+        if (nextStepId === 'node-1') {
+            const name = document.getElementById('name').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const facebook = document.getElementById('facebook').value;
+            const instagram = document.getElementById('instagram').value;
+            const telegram = document.getElementById('telegram').value;
+            const country = document.getElementById('country').value;
+            
+            userResponses['personalData'] = { name, whatsapp, facebook, instagram, telegram, country };
+        } else {
+            userResponses[path[path.length - 1]] = response;
+        }
+
+        if (nextStepId === 'node-6-si' || nextStepId === 'node-6-no') {
+            path.push(nextStepId);
+        } else {
+            const nextStepIndex = path.indexOf(nextStepId);
+            if (nextStepIndex !== -1) {
+                path.splice(nextStepIndex + 1);
+            } else {
+                path.push(nextStepId);
+            }
+        }
+        
+        showStep(path[path.length - 1]);
+        updateProgress();
+        
+        if (path[path.length - 1] === 'node-8') {
+            setTimeout(() => {
+                showStep('summary');
+                displaySummary();
+            }, 500);
+        }
+    }
+
+    function goBack() {
+        if (path.length > 1) {
+            path.pop();
+            showStep(path[path.length - 1]);
+            updateProgress();
+        }
+    }
+
+    function displaySummary() {
+        const summaryContent = document.getElementById('summary-content');
+        let html = '';
+
+        // Display Personal Data first
+        const personalData = userResponses['personalData'];
+        html += `<div class="mb-6">
+                    <strong class="text-blue-600">Datos de Contacto:</strong>
+                    <p><strong>Nombre:</strong> ${personalData.name || 'No proporcionado'}</p>
+                    <p><strong>WhatsApp:</strong> ${personalData.whatsapp || 'No proporcionado'}</p>
+                    <p><strong>Facebook:</strong> ${personalData.facebook || 'No proporcionado'}</p>
+                    <p><strong>Instagram:</strong> ${personalData.instagram || 'No proporcionado'}</p>
+                    <p><strong>Telegram:</strong> ${personalData.telegram || 'No proporcionado'}</p>
+                    <p><strong>País:</strong> ${personalData.country || 'No proporcionado'}</p>
+                 </div>`;
+        
+        const nodeTitles = {
+            'node-1': 'Tipo de Problema',
+            'node-2': 'Tipo de Cuenta',
+            'node-3': 'Decisión de Proceso',
+            'node-4': 'Nivel de Complejidad',
+            'node-5': 'Opción de Negociación',
+            'node-6-si': 'Aceptación de Contra-oferta',
+            'node-6-no': 'Opción de Delegación Total',
+            'node-7': 'Canal de Continuación',
+            'node-8': 'Confirmación de Proceso'
+        };
+
+        for (const key of path) {
+            if (userResponses[key]) {
+                html += `<div class="mb-4">
+                            <strong class="text-blue-600">${nodeTitles[key]}:</strong>
+                            <p>${userResponses[key]}</p>
+                        </div>`;
+            }
+        }
+        summaryContent.innerHTML = html;
+    }
+
+    async function generateProfessionalSummary() {
+        const outputDiv = document.getElementById('ai-summary-output');
+        const outputText = document.getElementById('ai-summary-text');
+        outputDiv.classList.remove('hidden');
+        outputText.innerHTML = '<p class="text-center font-medium">Generando resumen profesional...</p>';
+        
+        const personalData = userResponses['personalData'];
+        const problemType = userResponses['node-1'];
+        const accountType = userResponses['node-2'];
+        const decision = userResponses['node-3'];
+        const complexity = userResponses['node-4'];
+        const negotiation = userResponses['node-5'];
+        const finalOption = userResponses['node-6-si'] || userResponses['node-6-no'];
+        const nextStep = userResponses['node-7'];
+
+        const prompt = `Actúa como Gerad, un consultor profesional de ciberseguridad. Con base en los datos del cliente, redacta un resumen de su caso en un tono profesional y conciso. El objetivo es que este texto sea un borrador para el primer mensaje que Gerad enviará al cliente. El resumen debe incluir:
+- Los datos de contacto del cliente.
+- El tipo de problema (Facebook, Instagram, WhatsApp, etc.).
+- El tipo de cuenta (Personal, Negocio, Creador).
+- La decisión del cliente de trabajar con Gerad (con o sin descuento).
+- Los próximos pasos acordados.
+- Al final, incluye un breve mensaje de bienvenida y agradecimiento, invitando al cliente a tomar el próximo paso.
+
+Aquí están los datos del cliente:
+- Nombre: ${personalData.name}
+- WhatsApp: ${personalData.whatsapp}
+- Perfil de Facebook: ${personalData.facebook}
+- Perfil de Instagram: ${personalData.instagram}
+- Usuario de Telegram: ${personalData.telegram}
+- País: ${personalData.country}
+- Tipo de Problema: ${problemType}
+- Tipo de Cuenta: ${accountType}
+- Decisión de Proceso: ${decision}
+- Nivel de Complejidad: ${complexity}
+- Opción de Negociación: ${negotiation}
+- Elección Final: ${finalOption}
+- Próximos Pasos: ${nextStep}
+
+Por favor, no incluyas ningún saludo inicial como 'Hola' o 'Estimado', ni ninguna despedida al final. Solo el cuerpo del mensaje profesional.`;
+
+        try {
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: {
+                    parts: [{ text: "Actúa como un asistente profesional que crea resúmenes de casos." }]
+                }
+            };
+            const apiKey = "";
+            const apiUrl = https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey};
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            
+            if (!response.ok) {
+                throw new Error(Error en la API: ${response.status} ${response.statusText});
+            }
+
+            const result = await response.json();
+            const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (generatedText) {
+                outputText.innerText = generatedText;
+            } else {
+                outputText.innerText = 'No se pudo generar el resumen. Por favor, inténtalo de nuevo.';
+            }
+
+        } catch (error) {
+            console.error('Error al generar el resumen:', error);
+            outputText.innerText = 'Ocurrió un error. Por favor, verifica tu conexión y vuelve a intentarlo.';
+        }
+    }
+
+    // Initialize the first step
+    showStep('node-0');
+    updateProgress();
+</script>
+
+</body>
+</html>
